@@ -28,6 +28,12 @@ fdo_profile {
 }
 
 fdo_profile {
+    name: "libandroid_runtime",
+    profile: "libandroid_runtime.afdo",
+    native_bridge_supported: true,
+}
+
+fdo_profile {
     name: "libart",
     arch: {
         arm64: {
@@ -93,22 +99,6 @@ fdo_profile {
 }
 
 fdo_profile {
-    name: "libinput",
-    profile: select(release_flag("RELEASE_BUILD_AFDO_PROFILE_VERSION"), {
-        "": "",
-        any @ version: version + "/libinput.afdo",
-    }),
-}
-
-fdo_profile {
-    name: "libinputflinger",
-    profile: select(release_flag("RELEASE_BUILD_AFDO_PROFILE_VERSION"), {
-        "": "",
-        any @ version: version + "/libinputflinger.afdo",
-    }),
-}
-
-fdo_profile {
     name: "libjpeg",
     arch: {
         arm64: {
@@ -159,6 +149,28 @@ fdo_profile {
         "": "",
         any @ version: version + "/libutils.afdo",
     }),
+    native_bridge_supported: true,
+}
+
+fdo_profile {
+    name: "libc",
+    arch: {
+        // Use bionic profiles cross-platform, even when they are
+        // collected only on arm64 devices. See go/lt-bionic-afdo-experiment.
+        x86: {
+            profile: select(release_flag("RELEASE_BUILD_AFDO_PROFILE_VERSION"), {
+                "": "",
+                any @ version: version + "/bionic_libc_arm64.afdo",
+            }),
+        },
+        x86_64: {
+            profile: select(release_flag("RELEASE_BUILD_AFDO_PROFILE_VERSION"), {
+                "": "",
+                any @ version: version + "/bionic_libc_arm64.afdo",
+            }),
+        },
+    },
+    incomplete_coverage: true,
     native_bridge_supported: true,
 }
 
@@ -227,4 +239,28 @@ fdo_profile {
         "": "",
         any @ version: version + "/server_configurable_flags.afdo",
     }),
+}
+
+fdo_profile {
+    name: "libhttpengine",
+    arch: {
+        arm64: {
+            profile: select(release_flag("RELEASE_BUILD_AFDO_PROFILE_VERSION"), {
+                "": "",
+                any @ version: version + "/libhttpengine_arm64.afdo",
+            }),
+        },
+    },
+}
+
+fdo_profile {
+    name: "libcrypto_httpengine",
+    arch: {
+        arm64: {
+            profile: select(release_flag("RELEASE_BUILD_AFDO_PROFILE_VERSION"), {
+                "": "",
+                any @ version: version + "/libcrypto_httpengine_arm64.afdo",
+            }),
+        },
+    },
 }

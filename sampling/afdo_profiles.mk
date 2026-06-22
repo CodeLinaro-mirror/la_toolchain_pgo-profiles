@@ -11,10 +11,12 @@ AFDO_PROFILES += keystore2://toolchain/pgo-profiles/sampling:keystore2 \
 	libc://toolchain/pgo-profiles/sampling:libc \
 	libcrypto://toolchain/pgo-profiles/sampling:libcrypto \
 	libgui://toolchain/pgo-profiles/sampling:libgui \
+	libharfbuzz_ng://toolchain/pgo-profiles/sampling:libharfbuzz_ng \
 	libhidlbase://toolchain/pgo-profiles/sampling:libhidlbase \
 	libhwui://toolchain/pgo-profiles/sampling:libhwui \
 	libjpeg://toolchain/pgo-profiles/sampling:libjpeg \
 	liblog://toolchain/pgo-profiles/sampling:liblog \
+	libminikin://toolchain/pgo-profiles/sampling:libminikin \
 	libsensorservice://toolchain/pgo-profiles/sampling:libsensorservice \
 	libsqlite://toolchain/pgo-profiles/sampling:libsqlite \
 	libui://toolchain/pgo-profiles/sampling:libui \

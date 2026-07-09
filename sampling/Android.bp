@@ -95,6 +95,15 @@ fdo_profile {
                 any @ version: version + "/libhwui_arm64.afdo",
             }),
         },
+        // RELEASE_BUILD_X86_64_AFDO_PROFILE_VERSION is a temporary flag that falls back to
+        // no AFDO ("") on trunk. x86_64 AFDO profiles are only used for the desktop cl3b image.
+        x86_64: {
+            profile: select(release_flag("RELEASE_BUILD_X86_64_AFDO_PROFILE_VERSION"), {
+                "": "",
+                any @ version: version + "/libhwui_x86_64.afdo",
+                default: "",
+            }),
+        },
     },
 }
 
@@ -105,6 +114,13 @@ fdo_profile {
             profile: select(release_flag("RELEASE_BUILD_AFDO_PROFILE_VERSION"), {
                 "": "",
                 any @ version: version + "/libjpeg_arm64.afdo",
+            }),
+        },
+        x86_64: {
+            profile: select(release_flag("RELEASE_BUILD_X86_64_AFDO_PROFILE_VERSION"), {
+                "": "",
+                any @ version: version + "/libjpeg_x86_64.afdo",
+                default: "",
             }),
         },
     },
@@ -163,18 +179,20 @@ fdo_profile {
 fdo_profile {
     name: "libc",
     arch: {
-        // Use bionic profiles cross-platform, even when they are
-        // collected only on arm64 devices. See go/lt-bionic-afdo-experiment.
+        // bionic_libc_x86_64.afdo is symlinked from bionic_libc_arm64.afdo across profile
+        // directories, except for the desktop cl3b image where it uses a real x86_64 profile.
         x86: {
             profile: select(release_flag("RELEASE_BUILD_AFDO_PROFILE_VERSION"), {
                 "": "",
-                any @ version: version + "/bionic_libc_arm64.afdo",
+                any @ version: version + "/bionic_libc_x86_64.afdo",
+                default: "",
             }),
         },
         x86_64: {
             profile: select(release_flag("RELEASE_BUILD_AFDO_PROFILE_VERSION"), {
                 "": "",
-                any @ version: version + "/bionic_libc_arm64.afdo",
+                any @ version: version + "/bionic_libc_x86_64.afdo",
+                default: "",
             }),
         },
     },
@@ -189,6 +207,13 @@ fdo_profile {
             profile: select(release_flag("RELEASE_BUILD_AFDO_PROFILE_VERSION"), {
                 "": "",
                 any @ version: version + "/linker_arm64.afdo",
+            }),
+        },
+        x86_64: {
+            profile: select(release_flag("RELEASE_BUILD_X86_64_AFDO_PROFILE_VERSION"), {
+                "": "",
+                any @ version: version + "/linker_x86_64.afdo",
+                default: "",
             }),
         },
     },
@@ -236,6 +261,13 @@ fdo_profile {
             profile: select(release_flag("RELEASE_BUILD_AFDO_PROFILE_VERSION"), {
                 "": "",
                 any @ version: version + "/libz_arm64.afdo",
+            }),
+        },
+        x86_64: {
+            profile: select(release_flag("RELEASE_BUILD_X86_64_AFDO_PROFILE_VERSION"), {
+                "": "",
+                any @ version: version + "/libz_x86_64.afdo",
+                default: "",
             }),
         },
     },
